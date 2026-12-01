@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>My Study Planner</h1>
+        <p>Organize your tasks and make progress toward your goals.</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Add a Study Task</h2>
+
+            <form id="task-form">
+                <label for="task-title">Task Title</label>
+                <input type="text" id="task-title" name="task-title" required>
+
+                <label for="due-date">Due Date</label>
+                <input type="date" id="due-date" name="due-date" required>
+
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" required>
+
+                <label for="priority">Priority</label>
+                <select id="priority" name="priority" required>
+                    <option value="" disabled selected>Select priority</option>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+
+                <button type="submit">Add Task</button>
+
+                <button type="button" id="cancel-edit" hidden>
+                    Cancel Editing
+                </button>
+            </form>
+        </section>
+
+        <section>
+            <h2>My Tasks</h2>
+
+            <div class="task-filter">
+
+                <label for="status-filter">Filter by status:</label>
+
+                <select id="status-filter">
+                    <option value="all">All Tasks</option>
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                </select>
+
+                <label for="subject-filter">Filter by subject:</label>
+                <input
+                    type="text"
+                    id="subject-filter"
+                    placeholder="Search by subject..."
+                >
+            </div>
+
+            <p id="empty-state">
+                No study tasks yet. Add your first task using the form above!
+            </p>
+
+            <ul id="task-list">
+                <!-- Tasks will be added here later -->
+            </ul>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
