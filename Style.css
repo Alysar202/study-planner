@@ -1,0 +1,228 @@
+
+:root {
+    --primary: #4C326B;
+    --secondary: #7653A6;
+    --accent: #A98BCB;
+    --light-purple: #E9DFF3;
+
+    --background: #F7F3FA;
+    --card-background: #FFFFFF;
+
+    --text: #30243A;
+    --muted-text: #766B80;
+    --border: #E4DCEB;
+    --completed: #EEEAF2;
+
+    --button-hover: #39244F;
+    --delete: #B84A68;
+    --delete-hover: #963751;
+}
+
+/* 1. Basic page reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* 2. General page styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* 3. Header styling */
+header {
+    background-color: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+/* 4. Main content layout */
+main {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+section {
+    background-color: var(--card-background);
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+}
+
+/* Section headings */
+section h2 {
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+/* Task form layout */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 15px;
+    background-color: var(--card-background);
+    color: var(--text);
+}
+
+/* Add task and general buttons */
+button {
+    background-color: var(--secondary);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    background-color: var(--button-hover);
+}
+
+/* Task filters */
+.task-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.task-filters label {
+    font-weight: bold;
+    color: var(--text);
+}
+
+/* Empty task message */
+#empty-state {
+    text-align: center;
+    color: var(--muted-text);
+    padding: 20px;
+    background-color: var(--light-purple);
+    border-radius: 5px;
+}
+
+/* Task list */
+#task-list {
+    list-style: none;
+    margin-top: 15px;
+}
+
+/* Input focus effect */
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--secondary);
+    box-shadow: 0 0 4px rgba(118, 83, 166, 0.3);
+}
+
+/* Responsive layout for smaller screens */
+@media (max-width: 600px) {
+    main {
+        margin: 15px auto;
+        padding: 0 12px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    header {
+        padding: 22px 15px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+}
+
+/* Filter layout on wider screens */
+@media (min-width: 601px) {
+    .task-filters {
+        display: grid;
+        grid-template-columns: auto 1fr auto 1fr;
+        align-items: center;
+        gap: 12px;
+    }
+}
+
+/* Keyboard accessibility */
+button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Individual task cards */
+.task-card {
+    background-color: var(--light-purple);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--secondary);
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+
+/* Task title */
+.task-card h3 {
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+/* Task information */
+.task-card p {
+    color: var(--muted-text);
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+/* Task completion checkbox */
+.task-card input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+    cursor: pointer;
+    accent-color: var(--secondary);
+}
+
+/* Delete button */
+.task-card button {
+    background-color: var(--delete);
+    padding: 7px 12px;
+    font-size: 14px;
+    margin-top: 10px;
+    width: auto;
+}
+
+.task-card button:hover {
+    background-color: var(--delete-hover);
+}
+
+/* Completed task styling */
+.task-card.completed {
+    background-color: var(--completed);
+    opacity: 0.7;
+}
+
+.task-card.completed h3 {
+    text-decoration: line-through;
+    color: var(--muted-text);
+  }
